@@ -1,0 +1,155 @@
+﻿# ============================================================================
+# PRODUCTION-READY DJANGO BACKEND .gitignore
+# ============================================================================
+
+# ============================================================================
+# ENVIRONMENT VARIABLES - CRITICAL FOR SECURITY
+# ============================================================================
+.env
+.env.local
+.env.*.local
+.env.*
+.env.production
+.env.development
+.env.staging
+
+# ============================================================================
+# PYTHON CACHE FILES - RECURSIVE PATTERNS
+# ============================================================================
+# Python bytecode and cache files (recursive - applies to all directories)
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Python egg files
+*.egg
+*.egg-info/
+.eggs/
+
+# ============================================================================
+# VIRTUAL ENVIRONMENTS
+# ============================================================================
+venv/
+.venv/
+env/
+ENV/
+.env.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================================================
+# DJANGO GENERATED FILES
+# ============================================================================
+# Database files
+db.sqlite3
+db.sqlite3-journal
+*.db
+
+# Django static and media files
+staticfiles/
+media/
+/static/
+/media/
+
+# Django logs
+*.log
+logs/
+*.log.*
+
+# Local Django settings
+local_settings.py
+
+# ============================================================================
+# IDE AND EDITOR FILES
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.iml
+
+# ============================================================================
+# OS-SPECIFIC FILES
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================================================
+# BUILD AND DISTRIBUTION FILES
+# ============================================================================
+build/
+dist/
+*.whl
+*.tar.gz
+*.zip
+
+# ============================================================================
+# TESTING AND COVERAGE FILES
+# ============================================================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+*.cover
+coverage.xml
+*.xml
+
+# ============================================================================
+# NODE MODULES (if frontend dependencies exist)
+# ============================================================================
+node_modules/
+npm-debug.log
+npm-debug.log*
+yarn-error.log
+yarn-debug.log*
+
+# ============================================================================
+# TEMPORARY AND BACKUP FILES
+# ============================================================================
+*.tmp
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+.#*
+*.orig
+
+# ============================================================================
+# IDE TEMPORARY FILES
+# ============================================================================
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.idea/workspace.xml
+.idea/tasks.xml
+
+# ============================================================================
+# MISCELLANEOUS
+# ============================================================================
+.env.bak
+.env.backup
+*.pem
+*.key
+*.crt
+.env.prod
+.env.prod.local
+create_admin.py
