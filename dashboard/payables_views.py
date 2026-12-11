@@ -17,6 +17,8 @@ class PayablesListAPI(APIView):
             view_type = request.query_params.get("type", "all").strip().lower()  # all, payouts, refunds
             status_filter = request.query_params.get("status", "all").strip().upper()
             search = request.query_params.get("search", "").strip()
+            date_from = request.query_params.get("date_from", "").strip()
+            date_to = request.query_params.get("date_to", "").strip()
             page = max(1, int(request.query_params.get("page", 1)))
             page_size = max(1, min(100, int(request.query_params.get("page_size", 15))))
             offset = (page - 1) * page_size
@@ -54,7 +56,7 @@ class PayablesListAPI(APIView):
                 params = []
 
                 if view_type == "payouts":
-                    where_clauses.append("(a.payout_amount > 0 OR a.payment_status = 'PAID')")
+                    where_clauses.append("(a.payout_amount > 0 OR a.payout_status IN ('PENDING', 'PAID'))")
                 elif view_type == "refunds":
                     where_clauses.append("(a.refund_amount > 0 OR a.payment_status IN ('PENDING_REFUND', 'REFUNDED') OR a.status = 'CANCELLED')")
 
@@ -65,6 +67,16 @@ class PayablesListAPI(APIView):
                     elif status_filter in ["PENDING_REFUND", "REFUNDED"]:
                         where_clauses.append("UPPER(a.payment_status) = %s")
                         params.append(status_filter)
+
+                if date_from and date_to:
+                    where_clauses.append("COALESCE(a.slot_date, DATE(a.created_at)) BETWEEN %s AND %s")
+                    params.extend([date_from, date_to])
+                elif date_from:
+                    where_clauses.append("COALESCE(a.slot_date, DATE(a.created_at)) >= %s")
+                    params.append(date_from)
+                elif date_to:
+                    where_clauses.append("COALESCE(a.slot_date, DATE(a.created_at)) <= %s")
+                    params.append(date_to)
 
                 if search:
                     where_clauses.append("""
@@ -325,7 +337,7 @@ class NutritionistPayablesHistoryAPI(APIView):
                 if payout_st == "PAID":
                     paid_payout_total += payout
                     paid_payout_count += 1
-                else:
+                elif payout_st == "PENDING":
                     pending_payout_total += payout
                     pending_payout_count += 1
 
